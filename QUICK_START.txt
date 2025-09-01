@@ -1,0 +1,60 @@
+========================================
+  CREEPYCRAWLER - БЫСТРЫЙ СТАРТ  
+========================================
+
+АВТОНОМНОЕ ПРИЛОЖЕНИЕ - РАБОТАЕТ БЕЗ ИНТЕРНЕТА!
+
+🚀 БЫСТРЫЙ ЗАПУСК (Windows):
+   СПОСОБ 1 (рекомендуется):
+   1. Двойной щелчок по simple_start.bat
+   2. Дождитесь установки 
+   3. Откройте http://localhost:5000
+   
+   СПОСОБ 2 (если первый не работает):
+   1. Двойной щелчок по setup_local.bat
+   2. Дождитесь установки
+   3. Откройте http://localhost:5000
+
+🚀 БЫСТРЫЙ ЗАПУСК (Mac/Linux):  
+   1. Откройте терминал
+   2. Выполните: ./setup_local.sh
+   3. Откройте http://localhost:5000
+
+📋 РУЧНАЯ УСТАНОВКА:
+   1. Установите Python 3.8+
+   2. pip install flask requests beautifulsoup4 urllib3
+   3. python run_local.py
+   4. Откройте http://localhost:5000
+
+📂 НЕОБХОДИМЫЕ ФАЙЛЫ:
+   ✓ app.py
+   ✓ creepyCrawler.py  
+   ✓ main.py
+   ✓ run_local.py
+   ✓ templates/index.html
+   ✓ static/style.css
+   ✓ static/script.js
+
+🔍 ИСПОЛЬЗОВАНИЕ:
+   1. Введите URL (https://example.com)
+   2. Нажмите "Scan" 
+   3. Получите результаты:
+      • Social Links
+      • Subdomains  
+      • Emails
+      • Files
+      • Login Pages
+      • Interesting Findings
+
+⚠️ ВАЖНО:
+   - Используйте только для законных целей
+   - Все данные остаются на вашем ПК
+   - Не требует подключения к Replit
+   - Работает полностью автономно
+
+📞 ПРОБЛЕМЫ:
+   - Python не найден → Установите с python.org
+   - Порт занят → Измените порт в run_local.py  
+   - Модули отсутствуют → pip install flask requests beautifulsoup4 urllib3
+
+✅ ГОТОВО К РАБОТЕ!

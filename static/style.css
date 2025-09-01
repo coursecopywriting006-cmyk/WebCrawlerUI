@@ -1,0 +1,234 @@
+/* Custom styles for CreepyCrawler interface */
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --dark-color: #343a40;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    margin: 20px auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+}
+
+/* Header Styles */
+.display-4 {
+    background: linear-gradient(45deg, #007bff, #6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Form Styles */
+.input-group-lg .form-control {
+    border-radius: 0.5rem 0 0 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+}
+
+.input-group-text {
+    border-radius: 0.5rem 0 0 0.5rem;
+    border-right: none;
+}
+
+.btn-primary {
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Card Styles */
+.card {
+    transition: all 0.3s ease;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-header {
+    border: none !important;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+}
+
+.card-body {
+    padding: 1.5rem 1.25rem;
+}
+
+/* Result List Styles */
+.result-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.result-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.result-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.result-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.result-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Result Items */
+.result-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    word-break: break-all;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.result-item:hover {
+    background: #e9ecef;
+    transform: translateX(2px);
+}
+
+.result-item a {
+    color: #495057;
+    text-decoration: none;
+}
+
+.result-item a:hover {
+    color: #007bff;
+}
+
+/* Copy button for results */
+.copy-btn {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    margin-left: 0.5rem;
+}
+
+/* Loading Animation */
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+}
+
+#loadingSection {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    margin: 2rem 0;
+}
+
+/* Alert Styles */
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        border-radius: 10px;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .input-group-lg .form-control,
+    .btn-primary {
+        font-size: 1rem;
+        padding: 0.6rem 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Animation for results appearing */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.card {
+    animation: slideInUp 0.5s ease;
+}
+
+/* Special styling for different result types */
+.social-link {
+    color: #1da1f2 !important;
+}
+
+.email-item {
+    color: #28a745 !important;
+}
+
+.file-link {
+    color: #ffc107 !important;
+}
+
+.login-link {
+    color: #dc3545 !important;
+    font-weight: 600;
+}
+
+/* Focus states */
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Footer */
+footer {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+/* Badge for counts */
+.badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+}

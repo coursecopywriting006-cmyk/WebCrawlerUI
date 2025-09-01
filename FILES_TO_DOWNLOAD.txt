@@ -1,0 +1,71 @@
+===============================================
+  ФАЙЛЫ ДЛЯ СКАЧИВАНИЯ - CREEPYCRAWLER
+===============================================
+
+Скачайте ВСЕ эти файлы в ОДНУ папку на вашем компьютере:
+
+📁 ОСНОВНЫЕ ФАЙЛЫ:
+   ✓ app.py                    - Flask веб-приложение
+   ✓ creepyCrawler.py          - Основной сканер 
+   ✓ main.py                   - Точка входа
+   ✓ run_local.py             - Локальный запуск
+   
+📁 ШАБЛОНЫ (создайте папку templates/):
+   ✓ templates/index.html      - HTML интерфейс
+
+📁 СТАТИЧЕСКИЕ ФАЙЛЫ (создайте папку static/):
+   ✓ static/style.css          - CSS стили
+   ✓ static/script.js          - JavaScript код
+
+📁 УСТАНОВОЧНЫЕ ФАЙЛЫ:
+   ✓ setup_local.bat          - Автоустановка (Windows) - ОБНОВЛЕН  
+   ✓ simple_start.bat         - Простой запуск (Windows) - НОВЫЙ
+   ✓ setup_local.sh           - Автоустановка (Mac/Linux)
+   ✓ local_requirements.txt   - Список зависимостей
+   
+📁 ДОКУМЕНТАЦИЯ:
+   ✓ README_RU.md             - Подробная инструкция
+   ✓ QUICK_START.txt          - Быстрый старт
+   ✓ MANUAL_SETUP_RU.txt      - Ручная установка - НОВЫЙ
+   ✓ FILES_TO_DOWNLOAD.txt    - Этот файл
+
+===============================================
+
+🎯 СТРУКТУРА ПАПКИ НА ВАШЕМ ПК:
+
+CreepyCrawler/
+├── app.py
+├── creepyCrawler.py
+├── main.py  
+├── run_local.py
+├── setup_local.bat
+├── setup_local.sh
+├── local_requirements.txt
+├── README_RU.md
+├── QUICK_START.txt
+├── FILES_TO_DOWNLOAD.txt
+├── templates/
+│   └── index.html
+└── static/
+    ├── style.css
+    └── script.js
+
+===============================================
+
+🚀 ПОСЛЕ СКАЧИВАНИЯ:
+
+Windows (попробуйте в порядке):
+   1. Двойной щелчок по simple_start.bat (РЕКОМЕНДУЕТСЯ)
+   2. Двойной щелчок по setup_local.bat  
+   3. Ручная установка по MANUAL_SETUP_RU.txt
+
+Mac/Linux:
+   ./setup_local.sh
+
+Ручной запуск:
+   python run_local.py
+
+===============================================
+
+✅ ПРИЛОЖЕНИЕ БУДЕТ РАБОТАТЬ ПОЛНОСТЬЮ АВТОНОМНО!
+   Никаких зависимостей от Replit или интернета!

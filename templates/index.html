@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreepyCrawler OSINT Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center py-5">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="fas fa-spider me-3"></i>CreepyCrawler
+            </h1>
+            <p class="lead text-muted">OSINT Web Reconnaissance Tool</p>
+            <p class="text-secondary">Extract social links, subdomains, emails, files, and more from any website</p>
+        </div>
+
+        <!-- Main Form -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <form id="scanForm">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-globe text-primary"></i>
+                                </span>
+                                <input 
+                                    type="url" 
+                                    id="urlInput" 
+                                    class="form-control border-start-0" 
+                                    placeholder="https://example.com" 
+                                    required
+                                    autocomplete="url"
+                                >
+                                <button 
+                                    type="submit" 
+                                    class="btn btn-primary px-4" 
+                                    id="scanBtn"
+                                >
+                                    <span id="scanBtnText">
+                                        <i class="fas fa-search me-2"></i>Scan
+                                    </span>
+                                    <span id="scanBtnLoader" class="d-none">
+                                        <span class="spinner-border spinner-border-sm me-2" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </span>
+                                        Scanning...
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="form-text text-center mt-2">
+                                Enter a complete URL including http:// or https://
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Progress -->
+        <div id="loadingSection" class="d-none">
+            <div class="text-center mb-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted mt-3">Crawling website and extracting data...</p>
+                <p class="small text-secondary">This may take a few minutes depending on the site size</p>
+            </div>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="errorAlert" class="alert alert-danger d-none" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorMessage"></span>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="d-none">
+            <div class="row">
+                <!-- Social Links -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fab fa-twitter me-2"></i>
+                                Social Links (<span id="socialCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="socialLinks" class="result-list">
+                                <p class="text-muted">No social links found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subdomains -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-sitemap me-2"></i>
+                                Subdomains (<span id="subdomainCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="subdomains" class="result-list">
+                                <p class="text-muted">No subdomains found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emails -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-envelope me-2"></i>
+                                Emails (<span id="emailCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="emails" class="result-list">
+                                <p class="text-muted">No emails found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Files -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-warning text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-file me-2"></i>
+                                Files (<span id="fileCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="files" class="result-list">
+                                <p class="text-muted">No files found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Pages -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                Login Pages (<span id="loginCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="loginPages" class="result-list">
+                                <p class="text-muted">No login pages found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interesting -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-search me-2"></i>
+                                Interesting Findings (<span id="interestingCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="interesting" class="result-list">
+                                <p class="text-muted">No interesting findings</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cloud Storage -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-cloud me-2"></i>
+                                Cloud Storage (<span id="cloudCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="cloudStorage" class="result-list">
+                                <p class="text-muted">No cloud storage found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JS Sources -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header" style="background-color: #f39c12; color: white;">
+                            <h5 class="card-title mb-0">
+                                <i class="fab fa-js-square me-2"></i>
+                                JavaScript Sources (<span id="jsCount">0</span>)
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="jsSources" class="result-list">
+                                <p class="text-muted">No JavaScript sources found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 mt-5">
+            <p class="text-muted small">
+                <i class="fas fa-shield-alt me-1"></i>
+                For ethical security testing and OSINT research only
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
